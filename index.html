@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SOLL AGENCY - A high-end creative agency based in Los Angeles. We craft digital experiences, brand identities, and cinematic storytelling for global clients.">
+    <meta name="keywords" content="creative agency, web design, branding, los angeles, digital experience, luxury design, SOLL">
+    <meta name="author" content="SOLL Agency">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://soll.agency/">
+    <meta property="og:title" content="SOLL AGENCY - Sleek. Smart. Soll.">
+    <meta property="og:description" content="We craft digital experiences that feel like a high-end editorial. Every pixel is placed with intention.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?q=80&w=1200&auto=format&fit=crop">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://soll.agency/">
+    <meta property="twitter:title" content="SOLL AGENCY - Sleek. Smart. Soll.">
+    <meta property="twitter:description" content="We craft digital experiences that feel like a high-end editorial. Every pixel is placed with intention.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?q=80&w=1200&auto=format&fit=crop">
+
+    <title>SOLL AGENCY - Sleek. Smart. Soll.</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/logo/logo.png" type="image/png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=DM+Sans:opsz,wght@9..40,300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': '#3E0E12', // Deep Burgundy from ref
+                        'brand-accent': '#F32548',
+                        'brand-cream': '#F3F0EB', // Cream from ref
+                        'brand-dark': '#050505',
+                        'brand-brown': '#4A3B32', // Brown from ref
+                        'brand-burgundy': '#2D0A0D',
+                    },
+                    fontFamily: {
+                        'bodoni': ['"Bodoni Moda"', 'serif'],
+                        'playfair': ['"Playfair Display"', 'serif'],
+                        'sans': ['"DM Sans"', 'sans-serif'],
+                        'serif': ['"Bodoni Moda"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .rotateY-10 { transform: rotateY(10deg); }
+        .rotateY-0 { transform: rotateY(0deg); }
+        .preserve-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .scroll-line-horizontal { transition: width 0.1s ease-out; }
+        .cursor-none { cursor: none; }
+    </style>
+</head>
+<body class="font-sans antialiased text-brand-dark bg-brand-cream overflow-x-hidden selection:bg-brand-red selection:text-white">
+    
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" style="position:fixed;top:0;left:0;width:12px;height:12px;background:#F32548;border-radius:50%;pointer-events:none;z-index:999999;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.3s, transform 0.15s ease-out;"></div>
+    <div id="cursor-follower" style="position:fixed;top:0;left:0;width:40px;height:40px;border:1px solid rgba(243,37,72,0.4);border-radius:50%;pointer-events:none;z-index:999998;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.3s, width 0.3s, height 0.3s, border-color 0.3s;"></div>
+
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+    
+    <!-- Scroll Progress Bar removed -->
+
+    <!-- Navigation (Visible on all screens, scaled for mobile) -->
+    <nav class="flex fixed top-6 left-1/2 transform -translate-x-1/2 z-50 w-auto max-w-[95vw] md:max-w-[90vw] transition-all duration-500 mix-blend-difference text-white" id="main-nav">
+        <div class="backdrop-blur-xl bg-white/10 px-4 py-2 md:px-8 md:py-3 rounded-full border border-white/20 shadow-2xl flex items-center gap-3 md:gap-12 uppercase text-[8px] md:text-[10px] tracking-[0.1em] md:tracking-[0.2em] font-medium whitespace-nowrap">
+            <a href="#home" class="hover:text-brand-accent transition-colors duration-300 relative group magnetic-wrap">
+                <span class="magnetic-area"></span>
+                <span class="text-content">Home</span>
+            </a>
+            <a href="#portfolio" class="hover:text-brand-accent transition-colors duration-300 relative group magnetic-wrap">
+                <span class="magnetic-area"></span>
+                <span class="text-content">Work</span>
+            </a>
+            <a href="#about" class="hover:text-brand-accent transition-colors duration-300 relative group magnetic-wrap">
+                <span class="magnetic-area"></span>
+                <span class="text-content">About</span>
+            </a>
+            <a href="#services" class="hover:text-brand-accent transition-colors duration-300 relative group magnetic-wrap">
+                <span class="magnetic-area"></span>
+                <span class="text-content">Services</span>
+            </a>
+            <a href="#contact" class="bg-white text-black px-2 py-1 md:px-4 rounded-full hover:bg-brand-accent hover:text-white transition-all duration-300 magnetic-wrap">
+                <span class="magnetic-area"></span>
+                <span>Contact</span>
+            </a>
+        </div>
+    </nav>
+    
+
+    <!-- Main Content Wrapper for Footer Reveal -->
+    <div class="relative z-10 bg-brand-cream shadow-2xl mb-0" id="main-content">
+
+    <!-- Hero Section (Massive Creative Overhaul) -->
+    <div id="home">
+        <header class="relative h-screen w-full overflow-hidden flex flex-col justify-center items-center text-center bg-black text-white">
+            
+            <!-- Absolute Top Left Logo (Hero Only) -->
+            <div class="absolute top-3 left-6 z-50 h-[54px] md:h-[72px] flex items-center mix-blend-difference">
+                <img src="assets/images/logo/white_logo.png" alt="SOLL Logo" class="h-full w-auto object-contain">
+            </div>
+
+            <!-- Background Video/Image -->
+            <div class="absolute inset-0 z-0 opacity-40">
+                <video src="assets/videos/background.mp4" autoplay loop muted playsinline class="w-full h-full object-cover hero-bg grayscale"></video>
+            </div>
+
+            <!-- Graphic Elements -->
+            <div class="absolute inset-0 z-10 graphic-grid opacity-30"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] md:w-[40vw] md:h-[40vw] wireframe-sphere opacity-30 animate-spin-slow pointer-events-none border-white/20"></div>
+
+            <!-- Content -->
+            <div class="relative z-20 flex flex-col items-center justify-center h-full w-full">
+                
+                <!-- Top Right: Creative Agency-->
+                <div class="absolute top-32 right-10 text-xs uppercase tracking-[0.3em] opacity-70 mix-blend-difference z-30">
+                    Creative Agency
+                </div>
+
+                <!-- Bottom Left: Chicago -->
+                <div class="absolute bottom-10 left-10 text-xs uppercase tracking-[0.3em] opacity-70 mix-blend-difference z-30">
+                    Chicago IL
+                </div>
+
+                <!-- Main Title (Centered & Staggered) -->
+                <div class="flex flex-col items-center justify-center w-full z-20 mix-blend-difference">
+                    <div class="flex flex-col">
+                        <!-- Line 1 -->
+                        <div class="flex items-baseline">
+                            <span class="font-slight text-[20vw] md:text-[11vw]">S</span>
+                            <span class="font-georgia text-[12vw] md:text-[6.5vw]">oll</span>
+                        </div>
+                        
+                        <!-- Line 2 (Shifted to place 'A' under 'oll') -- Hover Color Changed to Architects Red color (approx brand-accent) -->
+                        <div class="flex items-baseline mt-[-8vw] ml-[15vw] md:mt-[-5vw] md:ml-[8vw] group">
+                            <span class="font-slight text-[20vw] md:text-[11vw] transition-colors duration-300 group-hover:text-[#3E0E12]">A</span>
+                            <span class="font-georgia text-[12vw] md:text-[6.5vw] transition-colors duration-300 group-hover:text-[#3E0E12]">gency</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+    </div>
+
+    <!-- Social Proof (Moved & Upgraded - Double Ticker) -->
+    <section class="bg-black text-white py-10 border-b border-white/10 overflow-hidden relative z-20">
+        <div class="absolute inset-0 z-0 graphic-grid opacity-10 pointer-events-none"></div>
+        <div class="flex flex-col gap-8">
+            <!-- Row 1 -->
+            <div class="whitespace-nowrap animate-marquee flex items-center gap-32 opacity-80 hover:opacity-100 transition duration-500">
+                <!-- Kyuramen -->
+                <div class="flex items-center gap-6">
+                    <img src="assets/images/logo/kyuramen_logo.png" alt="Kyuramen" class="h-24 w-auto object-contain"> 
+                    <span class="text-sm tracking-widest border border-white/30 px-3 py-1 rounded-full">KYURAMEN</span>
+                </div>
+
+                <!-- Tarra (Placeholder) -->
+                <div class="flex items-center gap-6">
+                    <div class="h-24 px-10 border border-white/20 flex items-center justify-center text-xs uppercase tracking-widest text-white/50 bg-white/5 font-bodoni italic text-4xl">Tarra</div>
+                    <span class="text-sm tracking-widest border border-white/30 px-3 py-1 rounded-full">TARRA</span>
+                </div>
+
+                <!-- Project Achilles -->
+                <div class="flex items-center gap-6">
+                    <img src="assets/images/logo/project_achilles_white.png" alt="Project Achilles" class="h-24 w-auto object-contain">
+                    <span class="text-sm tracking-widest border border-white/30 px-3 py-1 rounded-full">PROJECT ACHILLES</span>
+                </div>
+
+                <!-- Repeat: Kyuramen -->
+                <div class="flex items-center gap-6">
+                    <img src="assets/images/logo/kyuramen_logo.png" alt="Kyuramen" class="h-24 w-auto object-contain"> 
+                    <span class="text-sm tracking-widest border border-white/30 px-3 py-1 rounded-full">KYURAMEN</span>
+                </div>
+
+                <!-- Repeat: Tarra -->
+                <div class="flex items-center gap-6">
+                     <div class="h-24 px-10 border border-white/20 flex items-center justify-center text-xs uppercase tracking-widest text-white/50 bg-white/5 font-bodoni italic text-4xl">Tarra</div>
+                    <span class="text-sm tracking-widest border border-white/30 px-3 py-1 rounded-full">TARRA</span>
+                </div>
+
+                <!-- Repeat: Project Achilles -->
+                <div class="flex items-center gap-6">
+                    <img src="assets/images/logo/project_achilles_white.png" alt="Project Achilles" class="h-24 w-auto object-contain">
+                    <span class="text-sm tracking-widest border border-white/30 px-3 py-1 rounded-full">PROJECT ACHILLES</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section (Vertical Parallax List) -->
+    <section id="portfolio" class="bg-white py-32 relative overflow-hidden">
+        <div class="absolute top-20 right-10 text-[15vw] font-bodoni opacity-[0.03] select-none pointer-events-none leading-none text-brand-red outline-text-dark fixed-on-scroll">WORK</div>
+        <div class="container mx-auto px-4 mb-24 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end border-b border-black/10 pb-8">
+                <div>
+                    <p class="text-xs tracking-[0.3em] uppercase text-brand-accent mb-4">Selected Works</p>
+                    <h2 class="text-5xl md:text-7xl font-bodoni text-brand-dark">RECENT <span class="italic text-brand-red">Cases</span></h2>
+                </div>
+                <div class="hidden md:block text-right">
+                    <p class="text-brand-dark/50 text-sm max-w-xs leading-relaxed">A curation of our most impactful work. <br> Where strategy meets seduction.</p>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 max-w-6xl">
+            <!-- Case 1 -->
+            <div class="group relative mb-32 md:mb-48">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="w-full md:w-2/3 relative overflow-hidden rounded-[5px]">
+                        <div class="aspect-[16/9] overflow-hidden relative">
+                            <img src="assets/images/kyuramen.JPG" loading="lazy" class="w-full h-full object-cover transform scale-110 group-hover:scale-100 transition duration-[1.5s] ease-out grayscale group-hover:grayscale-0">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/3 relative z-10 md:-ml-20 md:mt-20 bg-white shadow-2xl p-8 border border-black/5">
+                        <span class="text-brand-accent text-xs tracking-widest uppercase mb-4 block">Japanese Restaurant</span>
+                        <h3 class="text-4xl md:text-5xl font-bodoni text-brand-dark mb-6 transition-all duration-500">Kyuramen</h3>
+                        <p class="text-brand-dark/60 text-sm leading-relaxed mb-8">We launched a new Instagram account from scratch, shot food photos and videos, designed a new cocktail bar menu, created cocktail visuals, and worked with influencers to build a clean, premium look across the brand.</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-brand-dark hover:text-brand-accent transition">See Works <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Case 2 -->
+            <div class="group relative mb-32 md:mb-48">
+                <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
+                    <div class="w-full md:w-2/3 relative overflow-hidden rounded-[5px]">
+                        <div class="aspect-[16/9] overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=2670&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover transform scale-110 group-hover:scale-100 transition duration-[1.5s] ease-out grayscale group-hover:grayscale-0">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/3 relative z-10 md:-mr-20 md:mt-20 bg-white shadow-2xl p-8 border border-black/5 text-right md:text-left">
+                        <span class="text-brand-accent text-xs tracking-widest uppercase mb-4 block">Thai Restaurant</span>
+                        <h3 class="text-4xl md:text-5xl font-bodoni text-brand-dark mb-6 transition-all duration-500">Tarra</h3>
+                        <p class="text-brand-dark/60 text-sm leading-relaxed mb-8">For Tarra, we set everything up from zero — the Instagram account, website, menu designs, and window displays. The goal was to build a full brand system that feels cohesive and intentional.</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-brand-dark hover:text-brand-accent transition">See Works <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Case 3 -->
+            <div class="group relative mb-12">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="w-full md:w-2/3 relative overflow-hidden rounded-[5px]">
+                        <div class="aspect-[16/9] overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover transform scale-110 group-hover:scale-100 transition duration-[1.5s] ease-out grayscale group-hover:grayscale-0">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/3 relative z-10 md:-ml-20 md:mt-20 bg-white shadow-2xl p-8 border border-black/5">
+                        <span class="text-brand-accent text-xs tracking-widest uppercase mb-4 block">Gym, Martial Art Classes</span>
+                        <h3 class="text-4xl md:text-5xl font-bodoni text-brand-dark mb-6 transition-all duration-500">Project Achilles</h3>
+                        <p class="text-brand-dark/60 text-sm leading-relaxed mb-8">We refreshed the brand across Instagram and YouTube, introduced a new content format, and started producing videos that clearly showcase the portfolio and overall positioning.</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-brand-dark hover:text-brand-accent transition">See Works <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Redesigned - Tech/Blueprint Style) -->
+    <section id="about" class="py-32 bg-black text-white relative overflow-hidden">
+        <!-- Background Tech Grid -->
+        <div class="absolute inset-0 z-0 opacity-20" style="background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 40px 40px;"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <!-- Section Header -->
+            <div class="flex justify-between items-baseline mb-32 border-b border-white/20 pb-8">
+                <h2 class="text-6xl md:text-8xl font-bodoni text-white">THE <span class="text-brand-red italic">Architects</span></h2>
+                <span class="hidden md:block text-xs font-mono text-brand-accent tracking-widest">EST. 2027 // CHICAGO HQ</span>
+            </div>
+            
+            <!-- Limas - Blueprint Card -->
+            <div class="relative grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-40">
+                <!-- Image Area -->
+                <div class="md:col-span-4 relative group">
+                    <div class="absolute -inset-4 border border-brand-red/30 rounded-[30px] z-0 transform translate-x-4 translate-y-4 transition duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                    <div class="relative z-10 aspect-[3/4] overflow-hidden grayscale group-hover:grayscale-0 transition duration-700 perspective-1000 rounded-[30px]">
+                        <img src="assets/images/team/liama.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Limas">
+                    </div>
+                </div>
+                
+                <!-- Connector (Desktop) -->
+                <div class="hidden md:flex col-span-2 items-center justify-center">
+                    <div class="h-px w-full bg-brand-red/50 relative">
+                        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-brand-red rotate-45"></div>
+                    </div>
+                </div>
+
+                <!-- Text Area -->
+                <div class="md:col-span-6 relative">
+                    <div class="border-l border-brand-red pl-8 py-6 bg-gradient-to-r from-white/5 to-transparent backdrop-blur-sm">
+                        <h3 class="text-5xl font-bodoni mb-2 text-white">Limas</h3>
+                        <p class="font-mono text-sm text-brand-accent mb-8 uppercase tracking-widest">Co-Founder // Creative Director</p>
+                        
+                        <p class="text-white/70 text-base leading-loose font-light max-w-lg mb-8">
+                            <span class="text-brand-red text-xl font-serif">"</span>
+                            I've been working in digital marketing for almost a decade. I started as a motion designer in 2018, then moved to the US and worked inside restaurants as both a marketing manager and floor manager. That experience shapes how I approach creative work at Soll. Practical, story driven, and built for how restaurants actually operate.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michael - Blueprint Card (Reversed) -->
+            <div class="relative grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <!-- Text Area (Left) -->
+                <div class="md:col-span-6 order-2 md:order-1 relative text-right">
+                    <div class="border-r border-brand-accent pr-8 py-6 bg-gradient-to-l from-white/5 to-transparent backdrop-blur-sm">
+                        <h3 class="text-5xl font-bodoni mb-2 text-white">Michael</h3>
+                        <p class="font-mono text-sm text-brand-accent mb-8 uppercase tracking-widest">Co-founder // Strategy Lead</p>
+                        
+                        <p class="text-white/70 text-base leading-loose font-light max-w-lg ml-auto mb-8">
+                            <span class="text-brand-accent text-xl font-serif">"</span>
+                            I'm opening my second restaurant in Chicago's River North and partner with several restaurants across Illinois. Being a restaurant owner means I understand what happens behind the scenes, from the kitchen to daily operations. At Soll, this helps us create marketing that works for real businesses, not just good looking content.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Connector (Desktop) -->
+                <div class="hidden md:flex col-span-2 order-1 md:order-2 items-center justify-center">
+                    <div class="h-px w-full bg-brand-accent/50 relative">
+                         <div class="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-brand-accent rotate-45"></div>
+                    </div>
+                </div>
+
+                <!-- Image Area -->
+                <div class="md:col-span-4 order-1 md:order-3 relative group">
+                    <div class="absolute -inset-4 border border-brand-accent/30 rounded-[30px] z-0 transform -translate-x-4 -translate-y-4 transition duration-500 group-hover:translate-x-0 group-hover:translate-y-0"></div>
+                    <div class="relative z-10 aspect-[3/4] overflow-hidden grayscale group-hover:grayscale-0 transition duration-700 rounded-[30px]">
+                        <img src="assets/images/team/micle.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Michael">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Center Graphic (Vertical Line) -->
+            <div class="absolute top-0 bottom-0 left-1/2 transform -translate-x-1/2 w-px bg-white/5 hidden md:block z-0"></div>
+        </div>
+    </section>
+
+    <!-- Intro Section (Upgraded - Text Reveal on Scroll) -->
+    <section class="py-32 min-h-screen flex flex-col bg-brand-cream text-brand-red relative z-20 overflow-hidden">
+        <div class="absolute inset-0 z-0 graphic-grid-dark opacity-20"></div>
+        <div class="container mx-auto px-4 relative z-10 flex-1 flex flex-col justify-between">
+            
+            <p class="text-xs tracking-[0.2em] uppercase mb-12 text-brand-red/60 text-center">Our Philosophy</p>
+            
+            <h2 class="text-4xl md:text-7xl font-bold leading-[1.1] uppercase tracking-tight relative text-reveal-scroll w-full text-center max-w-6xl mx-auto my-auto py-12">
+                "Your brand needs <span class="font-bodoni italic font-normal text-brand-accent">personality</span> because people follow and cheer for what makes them <span class="font-bodoni italic font-normal text-brand-accent">feel</span>, not single trends or memes. We build brands with <span class="font-bodoni italic font-normal text-brand-accent">soul</span>, creating real connection, loyalty, and meaning."
+            </h2>
+
+            <!-- Button Pushed Down -->
+            <div class="flex items-center justify-center w-full pt-20 pb-10">
+                <a href="#contact" class="group relative inline-flex items-center justify-center w-48 h-48 rounded-full border border-brand-red/20 overflow-hidden hover:border-brand-red transition duration-500">
+                    <div class="absolute inset-0 bg-brand-red transform scale-0 group-hover:scale-100 transition duration-500 rounded-full"></div>
+                    <span class="relative z-10 text-xs uppercase tracking-widest group-hover:text-white transition duration-300">Work With Us</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section (Upgraded - Dark Mode Schematic) -->
+    <section class="py-32 bg-black text-white relative overflow-hidden">
+        <div class="absolute inset-0 z-0 graphic-grid opacity-20"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 pb-8">
+                <div>
+                    <p class="text-xs tracking-[0.3em] uppercase text-brand-accent mb-4">The Blueprint</p>
+                    <h2 class="text-5xl md:text-8xl font-bodoni text-white">HOW WE <span class="italic text-brand-red">Win</span></h2>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-12 left-0 w-full h-px bg-white/10 z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative group pt-12 border-t border-white/10 md:border-t-0">
+                    <div class="absolute top-0 left-0 w-full h-px bg-brand-red transform scale-x-0 group-hover:scale-x-100 transition duration-500 origin-left z-10"></div>
+                    <!-- Hover Number -->
+                    <div class="absolute top-[-1.5em] right-0 md:left-0 text-6xl font-bodoni text-brand-red/80 opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 translate-y-4 group-hover:translate-y-0">01</div>
+                    
+                    <div class="w-4 h-4 bg-brand-red rounded-full absolute top-10 md:top-10 left-0 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 z-20 shadow-[0_0_20px_rgba(243,37,72,0.5)]"></div>
+                    
+                    <div class="flex items-center gap-4 mb-4 mt-6">
+                        <div class="text-2xl text-white/50 group-hover:text-brand-accent transition duration-500"><i class="fa-regular fa-comments"></i></div>
+                        <h3 class="text-2xl font-bold uppercase tracking-wider group-hover:text-brand-accent transition duration-300">Connect</h3>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed">We start with a conversation. At your restaurant, on a call, or at one of ours. We learn your goals, challenges, and vision before anything else.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative group pt-12 border-t border-white/10 md:border-t-0">
+                    <div class="absolute top-0 left-0 w-full h-px bg-brand-red transform scale-x-0 group-hover:scale-x-100 transition duration-500 origin-left z-10 delay-100"></div>
+                    <!-- Hover Number -->
+                    <div class="absolute top-[-1.5em] right-0 md:left-0 text-6xl font-bodoni text-brand-red/80 opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 translate-y-4 group-hover:translate-y-0 delay-100">02</div>
+
+                    <div class="w-4 h-4 bg-black border border-white/20 rounded-full absolute top-10 md:top-10 left-0 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 z-20 group-hover:bg-brand-red group-hover:border-brand-red transition duration-500"></div>
+                    
+                    <div class="flex items-center gap-4 mb-4 mt-6">
+                        <div class="text-2xl text-white/50 group-hover:text-brand-accent transition duration-500"><i class="fa-regular fa-compass"></i></div>
+                        <h3 class="text-2xl font-bold uppercase tracking-wider group-hover:text-brand-accent transition duration-300">Plan</h3>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed">We define a clear strategy based on your budget, stage, and priorities. Every client works with a dedicated account manager and receives clear direction and measurable goals.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative group pt-12 border-t border-white/10 md:border-t-0">
+                    <div class="absolute top-0 left-0 w-full h-px bg-brand-red transform scale-x-0 group-hover:scale-x-100 transition duration-500 origin-left z-10 delay-200"></div>
+                    <!-- Hover Number -->
+                    <div class="absolute top-[-1.5em] right-0 md:left-0 text-6xl font-bodoni text-brand-red/80 opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 translate-y-4 group-hover:translate-y-0 delay-200">03</div>
+
+                    <div class="w-4 h-4 bg-black border border-white/20 rounded-full absolute top-10 md:top-10 left-0 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 z-20 group-hover:bg-brand-red group-hover:border-brand-red transition duration-500"></div>
+                    
+                    <div class="flex items-center gap-4 mb-4 mt-6">
+                        <div class="text-2xl text-white/50 group-hover:text-brand-accent transition duration-500"><i class="fa-solid fa-bolt"></i></div>
+                        <h3 class="text-2xl font-bold uppercase tracking-wider group-hover:text-brand-accent transition duration-300">Execute</h3>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed">We handle your marketing end to end. Content, campaigns, and systems built specifically for hospitality to drive consistent visibility, reservations, and demand.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative group pt-12 border-t border-white/10 md:border-t-0">
+                    <div class="absolute top-0 left-0 w-full h-px bg-brand-red transform scale-x-0 group-hover:scale-x-100 transition duration-500 origin-left z-10 delay-300"></div>
+                    <!-- Hover Number -->
+                    <div class="absolute top-[-1.5em] right-0 md:left-0 text-6xl font-bodoni text-brand-red/80 opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 translate-y-4 group-hover:translate-y-0 delay-300">04</div>
+
+                    <div class="w-4 h-4 bg-black border border-white/20 rounded-full absolute top-10 md:top-10 left-0 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 z-20 group-hover:bg-brand-red group-hover:border-brand-red transition duration-500"></div>
+                    
+                    <div class="flex items-center gap-4 mb-4 mt-6">
+                        <div class="text-2xl text-white/50 group-hover:text-brand-accent transition duration-500"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                        <h3 class="text-2xl font-bold uppercase tracking-wider group-hover:text-brand-accent transition duration-300">Grow</h3>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed">We track performance, refine what works, and scale results over time. Our focus is long-term growth while giving you less to manage day to day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Upgraded - Interactive Cards) -->
+    <section id="services" class="bg-brand-cream pb-32 relative pt-20">
+        <div class="w-full px-2 md:px-6">
+            <div class="mb-20 text-center">
+                <p class="text-xs tracking-[0.2em] uppercase text-brand-red mb-4">Our Packages</p>
+                <h2 class="text-5xl md:text-7xl font-bodoni text-brand-red uppercase">Select Your <span class="italic text-brand-accent">Tier</span></h2>
+            </div>
+            
+            <!-- Tariff 1: Core -->
+            <div class="sticky top-4 mb-4 rounded-t-[40px] overflow-hidden shadow-2xl transform transition-transform duration-500 hover:-translate-y-4 group min-h-[85vh] flex flex-col cursor-none service-card">
+                <div class="bg-brand-red text-white p-6 flex justify-between items-center uppercase text-sm tracking-widest relative z-20">
+                    <span>01 / Core Package</span>
+                    <span>$880/mo</span>
+                </div>
+                <div class="bg-[#2a0a0d] flex-1 p-8 md:p-24 text-white flex flex-col md:flex-row gap-12 md:gap-24 items-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] mix-blend-overlay"></div>
+                    <!-- Image Replaced Number -->
+                    <div class="flex-1 relative z-10">
+                        <h3 class="text-7xl md:text-9xl font-bodoni italic mb-10 leading-none transition-colors duration-500">Core <br> Tier</h3>
+                        <p class="text-white/80 leading-relaxed mb-12 text-xl md:text-2xl max-w-xl font-light">The essential foundation for consistent brand presence. Perfect for establishing your baseline.</p>
+                        <ul class="space-y-4 text-base md:text-lg opacity-80 font-normal">
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> Content Plan & SMM</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 1 Prod. Site Visit</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 7 Posts (4 Photo / 3 Reels)</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 3 Design Hours</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 1 Marketing Channel</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 10% Budget for Ads</li>
+                        </ul>
+                        <a href="#contact" class="inline-block mt-12 px-8 py-3 border border-white/20 rounded-full hover:bg-white hover:text-black transition duration-300 uppercase tracking-widest text-sm font-bold bg-white/5 backdrop-blur-sm">Inquire Now</a>
+                    </div>
+                    <!-- Right Side Image -->
+                    <div class="w-full md:w-[40%] aspect-[3/4] md:aspect-[4/5] rounded-[30px] overflow-hidden relative group-hover:scale-[1.02] transition duration-700 shadow-2xl rotate-2 group-hover:rotate-0">
+                        <img src="assets/images/services/IMG_7886.JPG" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700 brightness-75 group-hover:brightness-100">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tariff 2: Advanced -->
+            <div class="sticky top-8 mb-4 rounded-t-[40px] overflow-hidden shadow-2xl transform transition-transform duration-500 hover:-translate-y-4 group min-h-[85vh] flex flex-col cursor-none service-card">
+                <div class="bg-brand-brown text-white p-6 flex justify-between items-center uppercase text-sm tracking-widest relative z-20">
+                    <span>02 / Advanced Package</span>
+                    <span>$1580/mo (Popular)</span>
+                </div>
+                <div class="bg-[#3a2e27] flex-1 p-8 md:p-24 text-white flex flex-col md:flex-row gap-12 md:gap-24 items-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] mix-blend-overlay"></div>
+                    <div class="flex-1 relative z-10">
+                        <h3 class="text-7xl md:text-9xl font-bodoni italic mb-10 leading-none group-hover:text-[#3E0E12] transition-colors duration-500">Advanced <br> Tier</h3>
+                        <p class="text-white/80 leading-relaxed mb-12 text-xl md:text-2xl max-w-xl font-light">Accelerated growth with deeper market analysis and expanded content production.</p>
+                        <ul class="space-y-4 text-base md:text-lg opacity-80 font-normal">
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> Market Analysis Breakdown</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 2 Prod. Site Visits</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 10 Posts (6 Photo / 4 Reels)</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 5 Design Hours</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 2 Marketing Channels</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> Up to 5 Influencers</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 15% Budget for Ads</li>
+                        </ul>
+                        <a href="#contact" class="inline-block mt-12 px-8 py-3 border border-white/20 rounded-full hover:bg-white hover:text-black transition duration-300 uppercase tracking-widest text-sm font-bold bg-white/5 backdrop-blur-sm">Inquire Now</a>
+                    </div>
+                    <!-- Right Side Image -->
+                    <div class="w-full md:w-[40%] aspect-[3/4] md:aspect-[4/5] rounded-[30px] overflow-hidden relative group-hover:scale-[1.02] transition duration-700 shadow-2xl -rotate-2 group-hover:rotate-0">
+                        <img src="assets/images/services/IMG_7887.JPG" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700 brightness-75 group-hover:brightness-100">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tariff 3: Growth -->
+            <div class="sticky top-12 mb-4 rounded-t-[40px] overflow-hidden shadow-2xl transform transition-transform duration-500 hover:-translate-y-4 group min-h-[85vh] flex flex-col cursor-none service-card">
+                <div class="bg-black text-white p-6 flex justify-between items-center uppercase text-sm tracking-widest relative z-20">
+                    <span>03 / Growth Package</span>
+                    <span>$2280/mo</span>
+                </div>
+                <div class="bg-[#111] flex-1 p-8 md:p-24 text-white flex flex-col md:flex-row gap-12 md:gap-24 items-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] mix-blend-overlay"></div>
+                    <div class="flex-1 relative z-10">
+                        <h3 class="text-7xl md:text-9xl font-bodoni italic mb-10 leading-none group-hover:text-[#3E0E12] transition-colors duration-500">Growth <br> Tier</h3>
+                        <p class="text-white/80 leading-relaxed mb-12 text-xl md:text-2xl max-w-xl font-light">Maximum impact. Full-service domination for brands ready to lead their market.</p>
+                        <ul class="space-y-4 text-base md:text-lg opacity-80 font-normal">
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> Extended Market Analysis</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 2 Prod. Site Visits</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 15 Posts (8 Photo / 7 Reels)</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 10 Design Hours</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 5 Marketing Channels</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> Up to 6 Influencers</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> 20% Budget for Ads</li>
+                        </ul>
+                        <a href="#contact" class="inline-block mt-12 px-8 py-3 border border-white/20 rounded-full hover:bg-white hover:text-black transition duration-300 uppercase tracking-widest text-sm font-bold bg-white/5 backdrop-blur-sm">Inquire Now</a>
+                    </div>
+                    <!-- Right Side Image -->
+                    <div class="w-full md:w-[40%] aspect-[3/4] md:aspect-[4/5] rounded-[30px] overflow-hidden relative group-hover:scale-[1.02] transition duration-700 shadow-2xl rotate-2 group-hover:rotate-0">
+                        <img src="assets/images/services/IMG_7888.JPG" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700 brightness-75 group-hover:brightness-100">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- A La Carte Section -->
+    <section class="py-32 bg-[#1a1a1a] text-white relative overflow-hidden">
+        <div class="absolute inset-0 z-0 graphic-grid opacity-5"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="mb-20">
+                <p class="text-xs tracking-[0.2em] uppercase text-brand-accent mb-4">Individual Options</p>
+                <h2 class="text-5xl md:text-7xl font-bodoni text-white">A LA <span class="italic text-brand-accent">Carte</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Branding & Design -->
+                <div>
+                    <h3 class="text-2xl font-bodoni mb-8 border-b border-white/10 pb-4">Branding & Design</h3>
+                    <ul class="space-y-6">
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">Brand Identity + Logo + Guidelines</span>
+                            <span class="text-brand-accent">$1000</span>
+                        </li>
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">Menu Design & Rebranding</span>
+                            <span class="text-brand-accent">$400</span>
+                        </li>
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">Print Collateral</span>
+                            <span class="text-brand-accent">$100</span>
+                        </li>
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">Packaging Design</span>
+                            <span class="text-brand-accent">$150</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Digital & Marketing -->
+                <div>
+                    <h3 class="text-2xl font-bodoni mb-8 border-b border-white/10 pb-4">Digital & Marketing</h3>
+                    <ul class="space-y-6">
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">Website Development</span>
+                            <span class="text-brand-accent">$1500</span>
+                        </li>
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">Domain & Hosting Setup</span>
+                            <span class="text-brand-accent">$150</span>
+                        </li>
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">SEO Setup</span>
+                            <span class="text-brand-accent">$500</span>
+                        </li>
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">Influencer & PR</span>
+                            <span class="text-brand-accent">$300</span>
+                        </li>
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">Premium Brand Strategy</span>
+                            <span class="text-brand-accent">$100</span>
+                        </li>
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">Facebook Ads</span>
+                            <span class="text-brand-accent">$150</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Content Creation -->
+                <div>
+                    <h3 class="text-2xl font-bodoni mb-8 border-b border-white/10 pb-4">Content Creation</h3>
+                    <ul class="space-y-6">
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">Promo Videos</span>
+                            <span class="text-brand-accent">$300/min</span>
+                        </li>
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">Food Photography (50-70 images)</span>
+                            <span class="text-brand-accent">$500</span>
+                        </li>
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">Restaurant Photography</span>
+                            <span class="text-brand-accent">$300</span>
+                        </li>
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">BTS Coverage</span>
+                            <span class="text-brand-accent">$300</span>
+                        </li>
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">Event Coverage</span>
+                            <span class="text-brand-accent">$800</span>
+                        </li>
+                        <li class="flex justify-between items-start">
+                            <span class="text-white/70">UGC Content</span>
+                            <span class="text-brand-accent">$150/min</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section (Visionary) -->
+    <section class="py-32 bg-brand-cream text-brand-dark relative overflow-hidden">
+        <div class="absolute inset-0 z-0 graphic-grid-dark opacity-10"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="w-full md:w-1/2 relative group perspective-1000">
+                    <div class="absolute -inset-4 border border-brand-dark/10 rounded-[30px] transform rotate-2 group-hover:rotate-0 transition duration-500"></div>
+                    <div class="relative z-10 overflow-hidden rounded-[30px] aspect-[3/4] transform group-hover:rotateY-10 transition duration-700 shadow-2xl">
+                        <img src="assets/images/team/founder.jpg" loading="lazy" alt="Founder" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <p class="text-xs tracking-[0.2em] mb-6 uppercase text-brand-accent flex items-center gap-2">
+                        <span class="w-2 h-2 bg-brand-accent rounded-full"></span> Visionary
+                    </p>
+                    <h2 class="text-6xl md:text-9xl font-bodoni leading-[0.8] mb-12 relative opacity-10 text-brand-dark">
+                        VISION
+                    </h2>
+                    <div class="space-y-8 text-brand-dark/80 font-light leading-relaxed text-xl relative z-10 border-l border-brand-dark/10 pl-8">
+                        <p>"Today, anyone can generate beautiful visuals in seconds. But without strategy, experience, and direction, those visuals mean nothing. At Soll Agency, we believe real impact comes from a professional approach. With nearly a decade of experience in digital marketing and hands-on experience building and running restaurants, we understand both the creative and the business side. That's how we know exactly what your brand needs to grow, connect, and succeed in the real world."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer (Massive Editorial Footer) -->
+    <section id="contact" class="relative bg-black text-white overflow-hidden min-h-screen flex flex-col justify-between pt-32 pb-10">
+        <div class="absolute inset-0 z-0 graphic-grid opacity-20 pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-[60vw] h-[60vw] border border-white/5 rounded-full animate-spin-slow pointer-events-none translate-x-1/2 -translate-y-1/2"></div>
+        <div class="container mx-auto px-4 relative z-10 flex-1 flex flex-col justify-center">
+            <div class="flex flex-col md:flex-row justify-between items-start mb-24">
+                <div class="max-w-2xl">
+                    <p class="text-xs tracking-[0.3em] text-brand-accent mb-8 uppercase flex items-center gap-3"><span class="w-2 h-2 bg-brand-accent rounded-full animate-pulse"></span> Open for New Ventures</p>
+                    <h2 class="text-[12vw] md:text-[9vw] font-bodoni leading-[0.8] mb-12 tracking-tighter">LET'S BUILD <br> <span class="italic font-light text-white/50 ml-12">Something</span> <br> LEGENDARY</h2>
+                    <a href="mailto:hello@soll.agency" class="group inline-flex items-center gap-4 text-xl md:text-2xl uppercase tracking-widest border-b border-white/30 pb-2 hover:border-white transition duration-500">Start a Project <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition duration-500 text-brand-accent"></i></a>
+                </div>
+                <div class="hidden md:grid grid-cols-2 gap-x-20 gap-y-12 mt-12 md:mt-0 text-sm tracking-widest uppercase">
+                    <div><h4 class="text-white/40 mb-6 text-[10px]">Sitemap</h4><ul class="space-y-4"><li><a href="#home" class="hover:text-brand-accent transition">Home</a></li><li><a href="#about" class="hover:text-brand-accent transition">About</a></li><li><a href="#services" class="hover:text-brand-accent transition">Services</a></li><li><a href="#portfolio" class="hover:text-brand-accent transition">Work</a></li></ul></div>
+                    <div><h4 class="text-white/40 mb-6 text-[10px]">Socials</h4><ul class="space-y-4"><li><a href="#" class="hover:text-brand-accent transition">Instagram</a></li><li><a href="#" class="hover:text-brand-accent transition">LinkedIn</a></li></ul></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/10 pt-12">
+                <div><h4 class="text-[10px] uppercase tracking-[0.2em] text-white/40 mb-4">Location</h4><p class="text-lg font-light text-white/80">6 W Hubbard St<br> Chicago, IL 60654 </p></div>
+                <div><h4 class="text-[10px] uppercase tracking-[0.2em] text-white/40 mb-4">Contact</h4><p class="text-lg font-light text-white/80">limakairat@sollagency.com <br> +1 (773) 919 7163 </p></div>
+            </div>
+        </div>
+    </section>
+
+    </div> <!-- End Main Content Wrapper -->
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
